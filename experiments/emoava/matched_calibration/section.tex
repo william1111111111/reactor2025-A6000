@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Matching objectives on EmoAva. We average over three seeds. Coverage and distances use 36 multi-reference test texts (101 references), weighted equally by text. Variation uses all 1,500 test records. Distances are in mm.}
+\label{tab:emoava-matching}
+\begin{tabular}{lrrrr}
+\hline
+Matching & Cov. (\%) & GT$\to$Set & Set$\to$GT & Var. \\
+\hline
+Nearest target & 84.69 & 3.401 & 4.449 & 0.2688 \\
+Chamfer & 84.50 & 3.409 & 4.442 & 0.2703 \\
+Balanced OT & 84.87 & 3.413 & 4.457 & 0.2692 \\
+\hline
+\end{tabular}
+\end{table}
+
+We varied the correspondence objective while keeping initialization, training budget and downstream calibration procedure fixed within each seed. Coverage measures the fraction of references selected as the nearest neighbor of at least one of ten predictions, without a distance threshold. The two directional distances average the distance from each source trajectory to its nearest target. Balanced OT increased mean coverage by 0.19 and 0.37 percentage points relative to nearest-target and Chamfer matching, respectively. Both paired 95\% bootstrap intervals over texts included zero ($[0.00,0.56]$ and $[-0.93,1.91]$ percentage points, conditional on the three seeds). The shared initialization already achieved 87.37\% coverage with a temporal variation of only 0.0019. Coverage alone therefore provides limited evidence about temporal dynamics or the benefit of balanced matching.

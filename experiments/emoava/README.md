@@ -4,6 +4,8 @@
 
 [统一评估表](results/comparison_16.csv) · [论文原值对照](results/table2_native.csv) · [逐种子报告](results/report.json)
  
+[三种匹配机制的对照实验与分阶段结果](matched_calibration/README.md)
+
 ## 复现
 
 在仓库根目录运行。使用 Python 3.10、PyTorch 2.1.0+cu121、mamba-ssm 1.2.0.post1、causal-conv1d 1.2.0.post2、NumPy 1.26.4、SciPy 1.15.3、scikit-learn 1.7.2、joblib 1.5.2、transformers 4.37.0 和 CUDA GPU。查询模块和带掩码的 Sinkhorn 匹配见 [query_block.py](query_block.py)。

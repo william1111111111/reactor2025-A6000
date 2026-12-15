@@ -1,0 +1,257 @@
+{
+  "splits": {
+    "train": {
+      "rows": 12000,
+      "unique_texts": 10930
+    },
+    "dev": {
+      "rows": 1500,
+      "unique_texts": 1452
+    },
+    "test": {
+      "rows": 1500,
+      "unique_texts": 1435
+    }
+  },
+  "row_verification": "All original indices, text and full native trajectory SHA-256 checked against the release in order.",
+  "protocol": "All rows including cross-split overlaps. Frozen earlier architecture. Fresh anchors and query weights. Train-only TF-IDF/SVD, prototypes and calibration. Epoch selection on official dev. Same official test used in preceding exploratory work.",
+  "grid": "Full trajectories linearly sampled at 16 equally spaced phases; 53 original coefficients. CTEG uses released checkpoint generations, one sampling run for each maximum length. All methods share query-slot draws (seed 20261211); Diversity uses 750 unconditional pairs. GT has no conditional or unconditional generator draws.",
+  "unavailable": "Native teacher-forced Cppl is unavailable for a fixed-phase predictor. LM-Listener has paper-reported results only and cannot be rescored in this comparison without predictions.",
+  "paper": "https://aclanthology.org/2025.emnlp-main.1374.pdf#page=7",
+  "mean": {
+    "GT": {
+      "DoT": 9.128784254905728,
+      "FgD": 3.0955631732940674,
+      "Variation": 0.2613173723220825
+    },
+    "CTEG64": {
+      "DoT": 8.879966447388036,
+      "FgD": 2.419100662946701,
+      "Diversity": 7.768450309753418,
+      "MModality": 8.545815397898355,
+      "Variation": 0.3094320019384225
+    },
+    "CTEG256": {
+      "DoT": 9.70311262553151,
+      "FgD": 5.427193924585978,
+      "Diversity": 8.098492623647054,
+      "MModality": 9.14063039080302,
+      "Variation": 0.7273460579514504
+    },
+    "keep_v4": {
+      "DoT": 3.6052155924735647,
+      "FgD": 0.63905948285179,
+      "Diversity": 2.819581771638658,
+      "MModality": 3.446578784121407,
+      "Variation": 0.1396422056383324
+    },
+    "keep_v16": {
+      "DoT": 4.018343775985499,
+      "FgD": 0.6036764661976032,
+      "Diversity": 3.2481053467326695,
+      "MModality": 3.8847245190408497,
+      "Variation": 0.18916553000733258
+    },
+    "Mam-Reactor calibrated": {
+      "DoT": 8.241759489845627,
+      "FgD": 3.1380414962768555,
+      "Diversity": 7.114359378814697,
+      "MModality": 8.721489270528158,
+      "Variation": 0.2690601944923401
+    }
+  },
+  "three_seeds": [
+    11,
+    22,
+    33
+  ],
+  "epochs": {
+    "11": {
+      "keep_v4": 1,
+      "keep_v16": 1
+    },
+    "22": {
+      "keep_v4": 3,
+      "keep_v16": 2
+    },
+    "33": {
+      "keep_v4": 6,
+      "keep_v16": 1
+    }
+  },
+  "final_per_seed": {
+    "11": {
+      "var": 0.25855995797117554,
+      "step": 3.376543963511785,
+      "move": 1.7757510220209758,
+      "pair": 8.760102496782938,
+      "static": 55.421119996388754,
+      "temporal": 29.92711176967621,
+      "g2q": 3.469645953655243,
+      "q2g": 5.351655296484629,
+      "cov": 0.9853333337704341,
+      "n": 1.1986666666666668,
+      "multi_pair": 8.780493444866604,
+      "static_rms": 7.981734935685997,
+      "temporal_rms": 4.464097732098111,
+      "multi_cov": 0.8507275167438719,
+      "okay_labels": [
+        4,
+        5,
+        1,
+        0
+      ],
+      "okay_modes": 3,
+      "geom_high_band": 0.20677191019058228,
+      "gt_geom_high_band": 0.20504996180534363,
+      "paper": {
+        "DoT": 8.239225875598954,
+        "FgD": 3.4253101348876953,
+        "Variation": 0.26652225852012634,
+        "MModality": 8.676692962646484,
+        "Diversity": 7.13929557800293
+      },
+      "wrong_input": {
+        "g2q": 3.57553147093455,
+        "q2g": 5.554657526334127,
+        "multi_cov": 0.7808201089501381
+      }
+    },
+    "22": {
+      "var": 0.2590953475907445,
+      "step": 2.9672641781171163,
+      "move": 1.555688099940618,
+      "pair": 8.853397756894429,
+      "static": 55.76906161371867,
+      "temporal": 30.00823931535085,
+      "g2q": 3.4499064592520394,
+      "q2g": 5.323332297960917,
+      "cov": 0.9853333337306976,
+      "n": 1.1986666666666668,
+      "multi_pair": 8.698229948679606,
+      "static_rms": 7.850927722210847,
+      "temporal_rms": 4.417531003888204,
+      "multi_cov": 0.8392195800940195,
+      "okay_labels": [
+        3,
+        6,
+        1,
+        0
+      ],
+      "okay_modes": 3,
+      "geom_high_band": 0.20579679310321808,
+      "gt_geom_high_band": 0.20504996180534363,
+      "paper": {
+        "DoT": 8.297263309250036,
+        "FgD": 2.9889471530914307,
+        "Variation": 0.27001407742500305,
+        "MModality": 8.79916000366211,
+        "Diversity": 7.080456256866455
+      },
+      "wrong_input": {
+        "g2q": 3.5399759736061096,
+        "q2g": 5.520132163524628,
+        "multi_cov": 0.7595238130953577
+      }
+    },
+    "33": {
+      "var": 0.25858769357701145,
+      "step": 2.987260188341141,
+      "move": 1.4481681520938874,
+      "pair": 8.754364343007406,
+      "static": 56.00995357894897,
+      "temporal": 30.05528094546,
+      "g2q": 3.4383434503078463,
+      "q2g": 5.284581336975098,
+      "cov": 0.9853333337306976,
+      "n": 1.1986666666666668,
+      "multi_pair": 8.671425912115309,
+      "static_rms": 7.869632742064142,
+      "temporal_rms": 4.492687314741517,
+      "multi_cov": 0.8423941830794016,
+      "okay_labels": [
+        5,
+        4,
+        1,
+        0
+      ],
+      "okay_modes": 3,
+      "geom_high_band": 0.20695383846759796,
+      "gt_geom_high_band": 0.20504996180534363,
+      "paper": {
+        "DoT": 8.188789284687891,
+        "FgD": 2.9998672008514404,
+        "Variation": 0.27064424753189087,
+        "MModality": 8.688614845275879,
+        "Diversity": 7.123326301574707
+      },
+      "wrong_input": {
+        "g2q": 3.5209323031107584,
+        "q2g": 5.47247902584076,
+        "multi_cov": 0.7527777817514207
+      }
+    }
+  },
+  "okay_test_ground_truth_counts": [
+    1,
+    5,
+    4,
+    0
+  ],
+  "base_per_seed": {
+    "keep_v4": {
+      "DoT": [
+        3.9018732942178196,
+        3.504240363440289,
+        3.409533119762585
+      ],
+      "FgD": [
+        0.5147827132294576,
+        0.5945684236486752,
+        0.8078273116772373
+      ],
+      "Diversity": [
+        2.99888902537028,
+        2.75848601325353,
+        2.701370276292165
+      ],
+      "MModality": [
+        3.6574527838230133,
+        3.4357038078308104,
+        3.2465797607103983
+      ],
+      "Variation": [
+        0.14405013854281667,
+        0.1387384376777724,
+        0.13613804069440813
+      ]
+    },
+    "keep_v16": {
+      "DoT": [
+        3.954664369394323,
+        4.1104766190416635,
+        3.9898903395205103
+      ],
+      "FgD": [
+        0.5622151865363121,
+        0.6168630182991425,
+        0.6319511937573552
+      ],
+      "Diversity": [
+        3.1916752473513283,
+        3.2242754181226094,
+        3.3283653747240702
+      ],
+      "MModality": [
+        3.716041583855947,
+        4.047588357210159,
+        3.8905436160564424
+      ],
+      "Variation": [
+        0.1856720563438333,
+        0.1885904194219426,
+        0.1932341142562218
+      ]
+    }
+  }
+}

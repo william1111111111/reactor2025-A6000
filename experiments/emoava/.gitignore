@@ -1,0 +1,11 @@
+__pycache__/
+*.npz
+*.pth
+*.pt
+*.pkl
+*.joblib
+paper_baseline/official/
+paper_baseline/bert/
+paper_baseline/model.chkpt
+official_split/*
+!official_split/*.py

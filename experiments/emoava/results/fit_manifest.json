@@ -1,0 +1,14 @@
+{
+  "distinct_training_texts": 478,
+  "global_training_sequences": 1548,
+  "okay_training_sequences": 64,
+  "old_qc_excluded_train_index": null,
+  "scoring_cluster_sizes": [
+    26,
+    24,
+    13,
+    1
+  ],
+  "global_text_weight": "equal, then equal within each text",
+  "held_out_records_used_to_fit_prototypes": 0
+}

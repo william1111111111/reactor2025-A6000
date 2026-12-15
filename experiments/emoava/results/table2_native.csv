@@ -1,0 +1,9 @@
+model,source,Cppl,DoT,FgD,Diversity,MModality,Variation
+GT,"Xu et al., EMNLP 2025, Table 2",,9.24,1.26,,,0.28
+Shuffle,"Xu et al., EMNLP 2025, Table 2",9900000.0,,,,,
+LM-Listener,"Xu et al., EMNLP 2025, Table 2",,7.99,1.04,7.01,6.4,0.32
+CTEG (MSL=256),"Xu et al., EMNLP 2025, Table 2",262.19,9.96,1.22,8.18,9.35,0.72
+CTEG (MSL=64),"Xu et al., EMNLP 2025, Table 2",,8.91,1.22,7.75,8.48,0.31
+Mam-Reactor λ=4,"Official split retraining, 3 seeds, native 16 phases",,3.6052155924735647,0.63905948285179,2.819581771638658,3.446578784121407,0.1396422056383324
+Mam-Reactor λ=16,"Official split retraining, 3 seeds, native 16 phases",,4.018343775985499,0.6036764661976032,3.2481053467326695,3.8847245190408497,0.18916553000733258
+Mam-Reactor calibrated,"Official split retraining, 3 seeds, native 16 phases",,8.241759489845627,3.1380414962768555,7.114359378814697,8.721489270528158,0.2690601944923401

@@ -238,4 +238,76 @@ The frozen generator supplies 16 relative phases after residual correction and s
 We score variable-length outputs directly. Following Xu et al.\ (EmoAva, 2025, Eq.~14), we average consecutive-frame Euclidean distances within each sequence, then across records, assigning zero to the single one-frame GT sequence. This yields 2.26 versus the published 1.26. Pair distances use the common prefix. CTEG uses the released checkpoint and excludes the initial mean frame.
 
 For each test record we draw one candidate for DoT, FgD and Variation, and a distinct partner for MModality. Diversity uses 750 unconditional pairs. We fix the draws (seed 20261211), average corresponding observations over Mam-Reactor seeds 11, 22 and 33, then resample records or pairs 1,000 times (seed 81236). The standard errors exclude training variability. DoT is a single all-pairs statistic.
+\onecolumn
+\small
+\section{Vision--Language Model Ratings of Facial Reactions}
+\begin{fixedtable}\renewcommand{\arraystretch}{1.04}
+\caption{Ratings on the 20 clips from Table~\ref{tab:human}. $\Delta$ is the mean paired difference (Mam-Reactor minus REGNN) before rounding. Preference counts include both presentation orders for each model. No evaluator abstained.}
+\label{tab:vlm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrcrrrcc@{}}
+\toprule
+& & \multicolumn{2}{c}{Mean score} & & & \multicolumn{3}{c}{Preference counts} & \multicolumn{2}{c}{Agreement}\\
+\cmidrule(lr){3-4}\cmidrule(lr){7-9}\cmidrule(l){10-11}
+Evaluator & Pairs & Mam-Reactor & REGNN & $\Delta$ & 95\% interval & Mam-Reactor & REGNN & Tie & Swap & Human\\\midrule
+Human (9 raters) & 180 & 3.244 & 2.328 & +0.917 & $[0.411, 1.400]$ & 125 & 28 & 27 & -- & --\\
+Qwen3-VL-Plus & 40 & 3.575 & 2.600 & +0.975 & $[0.275, 1.600]$ & 29 & 11 & 0 & 17/20 & 12/16\\
+Doubao Seed 2.0 Pro & 40 & 3.050 & 2.175 & +0.875 & $[0.275, 1.400]$ & 28 & 10 & 2 & 14/20 & 10/13\\
+Kimi K2.5 & 40 & 3.250 & 2.450 & +0.800 & $[0.275, 1.300]$ & 29 & 11 & 0 & 15/20 & 11/14\\
+\bottomrule
+\end{tabular*}
+\end{fixedtable}
+\smallskip
+\noindent\begin{minipage}[t]{.485\linewidth}\small
+\textbf{Blinded comparison.} For each six-second clip, we sampled 24 frames at 4 Hz from each video shown to the human raters. The models received no audio or method names. Four grids each displayed six successive time points. The rows showed the speaker, reaction A, paired listener and reaction B. Models scored overall appropriateness and naturalness (1--5) and ranked the pair, allowing ties and abstentions.
+
+Each model rated both orders of A and B with the same prompt at temperature zero. We averaged the two scores per method within each clip and bootstrapped the 20 paired differences 10,000 times. The human interval also accounts for rater sampling (Sec.~VIII).
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\small
+\textbf{Presentation order.} Swap agreement counts clips with identical preferences after restoring method identities. Human agreement compares these stable decisions with the most frequent human choice, excluding clips without a unique plurality.
+
+All models favored Mam-Reactor overall. Swapping positions changed three to six decisions per model. On one clip, humans favored Mam-Reactor by five votes to one with three ties, yet all models chose REGNN in both orders. These comparisons cover single reactions.
+\end{minipage}
+
+\section{Transfer to Body Motion Generation on ReactMotionNet}
+\begin{fixedtable}\renewcommand{\arraystretch}{1.04}
+\caption{ReactMotionNet test results. The upper block reproduces Table~3 of Luo et al., ReactMotion (arXiv:2603.15083v1). T, A and E denote text, audio and emotion. An asterisk indicates a fine-tuned language model. Bold marks the best local value in each column.}
+\label{tab:reactmotion}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Method & Input & Win(g$>$N)$\uparrow$ & Win(g$>$S)$\uparrow$ & Win(g$>$G)$\uparrow$ & Gen@3$\uparrow$ & FID$\downarrow$ & Diversity$\uparrow$\\\midrule
+\multicolumn{8}{@{}l}{\emph{Published results (Luo et al., 2026)}}\\
+GT & --- & --- & --- & --- & --- & 0.278 & 6.187\\
+Random selection & --- & 0.265 & 0.122 & 0.006 & 0.099 & 42.363 & 9.880\\
+Retrieval & T & 0.392 & 0.252 & 0.130 & 0.206 & 7.429 & 8.207\\
+LLM $\to$ T2M-GPT & T+E & 0.138 & 0.038 & 0.016 & 0.199 & 49.920 & 4.946\\
+LLM $\to$ T2M-GPT$^{*}$ & T+E & 0.171 & 0.027 & 0.017 & 0.350 & 42.589 & 6.102\\
+LLM $\to$ MG-MotionLLM & T+E & 0.775 & 0.245 & 0.044 & 0.345 & 23.629 & 5.082\\
+LLM $\to$ MG-MotionLLM$^{*}$ & T+E & 0.883 & 0.274 & 0.047 & 0.380 & 25.723 & 4.546\\
+ReactMotion & T & 0.993 & 0.774 & 0.258 & 0.916 & 4.706 & 4.789\\
+ReactMotion & A & 0.992 & 0.614 & 0.164 & 0.864 & 6.221 & 4.009\\
+ReactMotion & T+E & 0.990 & 0.696 & 0.206 & 0.930 & 5.422 & 4.475\\
+ReactMotion & A+E & 0.993 & 0.736 & 0.323 & 0.981 & 6.485 & 4.162\\
+ReactMotion & T+A & 0.993 & 0.651 & 0.215 & 0.931 & 6.560 & 4.145\\
+ReactMotion & T+A+E & 1.000 & 0.797 & 0.266 & 0.960 & 4.760 & 4.804\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Local evaluation on all 826 test conditions, three motions per condition}}\\
+ReactMotion (public T5) & T+A+E & \textbf{0.9927} & 0.6985 & 0.4280 & \textbf{0.8475} & \textbf{5.0157} & 4.7339\\
+Mam-Reactor (multi-anchor, Preference) & T+A+E & 0.9443 & 0.7034 & \textbf{0.4346} & 0.8366 & 6.4013 & 6.8231\\
+Mam-Reactor (multi-anchor, Quantized) & T+A+E & 0.9600 & \textbf{0.7125} & 0.4225 & 0.8317 & 5.9874 & \textbf{6.8378}\\
+\bottomrule
+\end{tabular*}
+\end{fixedtable}
+\smallskip
+\noindent\begin{minipage}[t]{.485\linewidth}\small
+\textbf{Adaptation.} Both variants retain the greedy motion of a frozen generator trained on ReactMotionNet. Two queries refine the same two sampled motions in codebook space. Preference uses 800 training steps with preference supervision. Quantized adds 800 steps with quantization-aware supervision. We locked both checkpoints before evaluating the full test split. An earlier single-anchor pilot used 128 test conditions.
+
+\heading{Scoring}
+We compare the mean Judge score of three motions with the mean for five Negative (N), two Silver (S) or three Gold (G) references. All local methods share the same draws (seed 42, Python hash seed 0). Gen@3 checks whether the highest-scoring generated item ranks among the top three in the combined pool.
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\small
+\textbf{Reproduction limits.} The public Judge checkpoint lacks the emotion mapping and full training configuration. We used the official fallback mapping from training and validation labels and the default 12 attention heads. Local T5 Gen@3 is 0.8475 versus the published 0.960.
+
+\heading{Global and within-input variation}
+We compute Fr\'echet Inception Distance (FID) using motion features from 2,478 generated and 163 distinct real motions. Both variants have higher global Diversity than the local T5 model, but also higher FID. Mean within-input feature distances are 3.1324 for Preference and 3.2648 for Quantized, both below T5's 3.7688.
+\end{minipage}
 \end{document}

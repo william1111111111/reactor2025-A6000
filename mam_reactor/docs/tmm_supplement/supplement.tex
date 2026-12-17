@@ -1,0 +1,241 @@
+% Compile with pdfLaTeX twice. The title and author order follow the supplied supplement kit.
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+% Each table is anchored beside its discussion, with standard IEEE captions.
+\makeatletter
+\newenvironment{fixedtable}{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\centering\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}}{\end{minipage}\par\medskip}
+\newenvironment{fixedfigure}{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{figure}\centering}{\end{minipage}\par\medskip}
+\makeatother
+\begin{document}
+\raggedbottom
+\markboth{Mam-Reactor \quad Supplementary Material }{Zheng et al. \quad Mam-Reactor }
+\setcounter{equation}{17}
+\setcounter{figure}{3}
+\setcounter{table}{11}
+\setcounter{section}{6}
+\noindent{\large\bfseries\raggedright Mam-Reactor: Anchor-Preserving Set-Level Alignment for Multiple Appropriate Facial Reaction Generation\par}
+\smallskip
+\noindent{\large Supplementary Material\par}
+\smallskip
+\noindent Shiyi Zheng, Jie Qin, Shaonan Liu, Wenjie Zhao, Siyang Song, and Linlin Shen\par
+\section{Training Objectives and Implementation}
+\heading{Candidate construction}
+For each speaker input, $q_0$ is a frozen paired prediction. Eight explicit queries $q_1,\ldots,q_8$ and a mixture $q_9$ condition the learned residuals in (9)--(11). The two bidirectional Mamba layers have width 128. Each explicit embedding has 64 components. Both residual branches receive speaker context. Thus a fixed query can change the shape and timing of a response across inputs.
+
+\begin{fixedtable}
+\caption{Lineage of the archived offline model. Valence--arousal (VA) updates occur within the third continuation epoch.}
+\label{tab:stage}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Stage & Parameters or source & Duration\\\midrule
+Paired anchor & Conditional REGNN & Epoch 50\\
+Query initialization & Aligned query checkpoint & Epoch 3\\
+Continuation & Generator, anchor frozen & 402 steps\\
+VA refinement & Two projection rows & 134 steps\\
+\bottomrule
+\end{tabular*}
+\end{fixedtable}
+The archived generator loads an already aligned query head. Its three continuation epochs are distinct from the 30-epoch candidate-only refits in Sec.~IX. The latter provide fresh initializations for a controlled comparison.
+
+\heading{Sampling and masks}
+The fitting split contains 2,146 directional inputs from 11 sessions. We draw inputs with replacement using inverse square-root class balancing (weight cap 16). Each batch contains 16 clips of up to 750 frames. Dropping the incomplete batch gives 134 updates per epoch. Within each input, we keep the paired reaction and draw up to nine other reactions without replacement from the corresponding listener role in the same training session. An epoch-dependent shuffle is reproducible for a fixed seed. Only the paired reaction has strict temporal correspondence.
+
+For $Q=10$ predictions and $K_i$ valid references indexed by $\mathcal V_i$, the desired marginal masses are
+\begin{equation}
+ a_q=1/Q,\qquad b_{ik}=\mathbf{1}[k\in\mathcal V_i]/K_i.
+\end{equation}
+Repeated placeholders carry zero mass. With five valid targets, each receives 0.2, so several rows may contribute to one column. These marginals alone allow identical predictions. The fitting split has 95--101 available opposite-role records per input, so the $K=5,10,15$ experiments test subsampling within a larger pool.
+
+\heading{Optimization}
+We use AdamW with $(\beta_1,\beta_2)=(0.9,0.99)$, weight decay $10^{-4}$, an initial rate of $2\times10^{-6}$, cosine decay with a 5\% floor and gradient clipping at 1. The continuation uses seed 1 and bfloat16 mixed precision.
+\newpage
+\heading{Three correspondence costs}
+For a cost matrix $C$ we approximate the entropy-regularized plan on the valid support by alternating log-domain row and column normalization,
+\begin{equation}
+ P_C=\arg\min_{P\mathbf1=a,\,P^\top\mathbf1=b_i,\,P\ge0}
+ \langle P,C\rangle+\epsilon\sum_{q,k}P_{qk}\log P_{qk}.
+\end{equation}
+The scalar loss uses $\langle P_C,C\rangle$. The sequence cost is one minus the mean concordance correlation coefficient (CCC) across channels over overlapping frames. Its temperature and iteration count are $(0.03,8)$. In the archived run, the CCC input is detached. This term contributes to the logged objective but supplies no generator gradient.
+
+For style, we concatenate each channel's mean, population standard deviation and mean absolute first difference (75 entries), using valid frames and valid adjacent pairs. We standardize with cached training statistics and use mean squared descriptor distance with $(0.1,8)$.
+
+For the distance proxy, let $n$ count overlapping frames and $m$ the overlap sampled every 12 frames. With group errors $e_{tg}$ and weights $w_g=(1/15,1,1/8)$ for action units (AUs), valence--arousal (VA) and expressions, respectively,
+\begin{equation}
+ F_{qk}=0.840852\sum_g w_g\sqrt{\tfrac{n}{\max(m,1)}
+                  \sum_{t\ {\rm sampled}}\|e_{tg}\|_2^2+10^{-12}}.
+\end{equation}
+We round AUs with straight-through prediction gradients. For $h(x)=[x/140-1]_+$, the two penalties are $h(\sum_q\min_k F_{qk})$ and $h(10\langle P_{F/14},F\rangle)$ with $(0.1,32)$. We differentiate through the style and distance plans.
+
+\heading{Loss accounting}
+In the following sum, each symbol denotes a batch reduction. $A$ collects paired anchor losses. $C,S$ denote sequence and style transport, $I,B,M$ the query terms, $D,G$ the diversity terms, $N,H$ the two distance hinges above and $R$ the raw residual penalty.
+\[
+\begin{aligned}
+L={}&A+2C+0.2S+0.25I+0.1B+0.25M\\
+    &+20D+20G+2N+8H+0.005R.
+\end{aligned}
+\]
+$A$ weights one minus paired CCC, frame mean squared error and first-difference mean squared error by $10,0.2,0.05$, respectively. These terms monitor the frozen anchor. The remaining reductions and the separate VA update are detailed below.
+
+\heading{Numerical check}
+In the final epoch, the paired and transport terms contribute 11.239535, query supervision 0.882080, diversity and distance penalties 0.560785, and residual regularization 0.022907. Summing before rounding gives 12.705308, matching the training log. The separate VA step is excluded.
+\clearpage
+\section{Regularization, Synchrony and Human Evaluation}
+\heading{Query supervision}
+Let $p_q$ denote the eight expression channels averaged over valid frames and normalized to sum to one. For class $j$, $u_j$ is the maximum corresponding profile value over valid targets. $I$ averages $-\log p_q(q)$ uniformly over the eight explicit queries. $B$ averages binary cross-entropy against the soft targets $u_j$ over eight compatibility outputs. $M$ is the cross-entropy of $u/\sum_j u_j$ against $p_9$. A class can receive positive supervision even if it never dominates a reference.
+
+\heading{Diversity and residuals}
+For group $g$, let $d_g$ be the mean squared distance over distinct candidate pairs, summing over that group's channels and valid frames and dividing by 25 times the valid length. AUs use the rounding rule of (20). The batch hinge is $D=[0.15-\operatorname{mean}_i\sum_g d_{ig}]_+$. Let $r_g$ be the corresponding reference contribution using valid overlaps and $r=\sum_g r_g$. For eligible inputs with $r>10^{-8}$, $G$ averages smooth L1 over groups and inputs, comparing
+\begin{equation}
+ d_g/0.15\quad\text{with}\quad
+ (r_g/r)\min(r,0.15)/0.15 .
+\end{equation}
+$R$ averages squared raw residuals over the batch, ten slots, frames and 25 channels, including zeros at the anchor and masked frames. Group multipliers are $1.8,0.4,1.6$ in AU, VA and expression order.
+
+\heading{Isolated VA update}
+Before each main update in epoch three, we detach the predictions as a reference. After that update we replay the batch. For each learned candidate take the minimum VA-only banded soft dynamic time warping (DTW) cost over valid targets and sum over nine candidates (stride 6, band ratio 0.15, smoothing 0.1). Divide by the reference cost floored at $10^{-4}$ to obtain $z_i$. The separate objective is
+\begin{equation}
+\begin{aligned}
+ L_{\rm VA}={}&\operatorname{mean}_{\rm top\,25\%}z+0.25\bar z+0.05U\\
+ &+10\sum_{x\in\{d,v\}}[0.99-x/x_{\rm ref}]_+^2 .
+\end{aligned}
+\end{equation}
+$U$ divides mean squared learned VA displacement by the reference alternatives' mean squared VA distance to the anchor (floor $10^{-5}$). The ratios use all ten predictions' valid-frame diversity $d$ and temporal variance $v$ (denominator floor $10^{-6}$). AdamW updates only VA rows 15--16 (zero-based) and biases, 258 scalars, at $10^{-5}$ with zero weight decay and gradient clipping at 0.1.
+\newpage
+\heading{All-candidate synchrony}
+Table I retains official FRSyn, whose implementation returns after the first candidate. Of 1,142 speaker sequences, 1,053 contain a constant channel. For Table II we keep the other channels. At each lag $\ell=-49,\ldots,49$ frames, require at least three overlapping frames and retain finite Pearson correlations $r_d$ with variance above $10^{-12}$ in both segments. For each candidate define
+\begin{equation}
+ R(\ell)=|\mathcal D_\ell|^{-1}\sum_{d\in\mathcal D_\ell}r_d(\ell),
+ \qquad \ell^*=\arg\max_\ell R(\ell).
+\end{equation}
+We skip empty channel sets and take the first maximum in ascending lag order. We average $R(\ell^*)$ and $|\ell^*|$ separately over valid candidates within each input, then over inputs. All 11,420 pairs per model and 1,142 paired ground-truth (GT) observations were valid.
+
+\heading{Strength and timing}
+We round AUs for all methods and use identical inputs. Mean peak correlation and mean absolute lag (frames) are 0.0637 and 29.49 for GT, 0.0328 and 20.33 for REGNN, 0.0546 and 29.90 for PerFRDiff, and 0.0806 and 24.25 for Mam-Reactor. Keeping REGNN's continuous AU outputs gives 0.0682 and 14.61. The small peak correlations and sensitivity to rounding warrant caution. A shorter lag alone does not establish more natural timing.
+
+\heading{Human evaluation}
+Nine raters each viewed the same 20 six-second clips, one from each validation session, with ten inputs in each direction. Before scoring, we randomly allocated each method's ten candidate indices twice across clips (seed 20261109). A clip's selection was fixed across raters. Both generators used the same portrait and rendering pipeline. The synchronized display showed the speaker, paired real listener and two anonymous reactions. Clip order and method position varied across assignments.
+
+Raters scored each reaction from 1 to 5 for overall appropriateness and naturalness, then ranked the pair. All 180 comparisons were completed. No rater chose the unsure option.
+\begin{fixedtable}
+\caption{Perceptual evaluation of sampled reactions. Preference percentages include ties in the denominator.}
+\label{tab:human}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Mean score & Votes & Preference\\\midrule
+Mam-Reactor & \textbf{3.24} & \textbf{125} & \textbf{69.44\%}\\
+REGNN & 2.33 & 28 & 15.56\%\\
+Tie & --- & 27 & 15.00\%\\\bottomrule
+\end{tabular*}
+\end{fixedtable}
+\heading{Repeated judgments}
+Table~\ref{tab:human} summarizes ratings of one sampled reaction per method per clip. The mean paired difference is 0.917 points. Resampling clips and raters independently with replacement and retaining their crossed ratings gives an exploratory 95\% percentile interval of $[0.41,1.40]$ (10,000 draws). The 180 judgments concern 20 clips and do not measure preference for complete sets.
+\clearpage
+\section{Controlled Comparisons}
+\heading{MARS scoring pool}
+We evaluate 571 clips in both directions. We concatenate the ten predictions by slot across nonoverlapping 750-frame windows and remove padding before scoring. For each complete input (245--10,464 frames), all methods in the matching study share the same processed opposite-role session references (paired first, seed 1234). We round AUs. For each candidate, we maximize channel-mean CCC and minimize the sum of group-weighted exact DTW distances over references. Summing the ten maxima or minima and averaging across inputs gives FRC or FRD. For the reverse distance in Table VII we average the nearest candidate cost over valid references, allowing reuse. For the Hungarian diagnostic, we instead average the same costs over the $\min(Q,K_i)$ pairs in a minimum-cost one-to-one assignment.
+
+\heading{Matched initializations}
+Setting A continues from the same aligned head for all methods. For setting B, we train three candidate-only initializations for 30 epochs each at $2\times10^{-4}$ with transport, FRD supervision and VA refinement disabled. These refits differ from the historical P2 checkpoint. Each seed branches into four continuations with identical costs, 402 main steps and 134 VA steps. Nearest matching takes row minima. Chamfer averages the two directed nearest costs. Hungarian selects a minimum-cost assignment. Balanced transport uses (19).
+
+\heading{Paired differences}
+We subtract each comparator's unrounded per-input FRD from balanced FRD, then average over seeds 1--3. Each of 10,000 draws samples 20 sessions with replacement (seed 2026). We divide the sum of sampled session totals by the number of sampled inputs, retaining both directions and session multiplicities. Fig.~\ref{fig:ci} shows the 2.5th and 97.5th percentiles.
+\begin{fixedfigure}
+\includegraphics[width=\linewidth]{paired_frd.pdf}
+\caption{Setting B of Table VII. Negative paired FRD differences favor balanced transport. Bars show 95\% session-bootstrap intervals.}
+\label{fig:ci}
+\end{fixedfigure}
+The smallest advantage is over Hungarian matching, $-0.605$ FRD units. These intervals describe variation across sessions conditional on the three trained seeds.
+\newpage
+\heading{Target weighting}
+We also test whether using the paired anchor to weight the valid training references changes the results. For $k\in\mathcal V_i$, let $c_{ik}$ denote the concordance correlation coefficient (CCC) between the frozen anchor and target $k$. We assign
+\begin{equation}
+ b_{ik}=\frac{1}{2K_i}+
+ \frac{\exp(c_{ik}/\tau)}
+ {2\sum_{j\in\mathcal V_i}\exp(c_{ij}/\tau)},\quad \tau=0.1.
+\end{equation}
+Invalid columns have zero mass. Half of the total mass is uniform, preserving a contribution from every valid reference. The other half follows the relative agreement with the anchor. Both schemes use the same aligned initialization, costs, regularizers and continuation budget.
+\begin{fixedtable}
+\caption{Target weighting under setting A. Values are means and sample standard deviations across three continuation seeds.}
+\label{tab:weight}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Metric & Uniform & Context-based \\\midrule
+FRC & $1.0899\pm0.0013$ & $1.0954\pm0.0013$\\
+FRD & $134.82\pm0.08$ & $135.10\pm0.08$\\
+FRDiv & $0.15195\pm0.00020$ & $0.15208\pm0.00027$\\
+GT$\to$set & $15.459\pm0.006$ & $15.490\pm0.006$\\\bottomrule
+\end{tabular*}
+\end{fixedtable}
+Table~\ref{tab:weight} shows comparable cross-candidate diversity for both schemes. Uniform weighting yields a lower mean FRD and reference-to-set distance. Context-based weighting gives a higher mean FRC.
+\begin{fixedtable}
+\caption{Individual runs underlying the REACT2025 continuation comparison and the REACT2024 aggregate in Table X.}
+\label{tab:seeds}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+Seed & FRC & FRD & FRDiv & FRVar\\\midrule
+\multicolumn{5}{l}{REACT2025, uniform weighting in setting A}\\
+1 & 1.0885&134.77&0.15211&0.06004\\
+2 & 1.0900&134.78&0.15172&0.06014\\
+3 & 1.0912&134.92&0.15203&0.06020\\\midrule
+\multicolumn{5}{l}{REACT2024, NoXI and RECOLA with expansion}\\
+1 &0.4546&95.27&0.1825&0.0617\\
+2 &0.4565&95.25&0.1833&0.0622\\
+3 &0.4559&94.93&0.1830&0.0624\\\bottomrule
+\end{tabular*}
+\end{fixedtable}
+\heading{Transfer to REACT2024}
+Table~\ref{tab:seeds} reports seeds 1--3. The offline transfer experiment covers NoXI and RECOLA only. UDIVA was unavailable. There are 3,186 training inputs from 47 recordings and 1,124 validation inputs from 19 disjoint recordings. We restrict the reference matrix to these subsets. Starting from MARS weights, we fine-tune the anchor for ten epochs, freeze it and train the queries for 30 epochs. We use the final epoch in each run.
+
+The residual scale is 3.0. A separate output transformation expands each soft prediction about the ten-candidate frame mean by a factor of 1.5. We clip AU and VA values to their domains, renormalize nonnegative expression scores and round AUs. This operation also moves $q_0$. Across seeds, expansion increases FRDiv from 0.1506 to 0.1829, while FRC decreases from 0.4718 to 0.4557 and FRD increases from 89.90 to 95.15. This trade-off concerns the expanded outputs in Table X.
+\clearpage
+\section{Candidate Diagnostics and Transfer}
+\heading{Individual queries}
+For each candidate, we independently maximize CCC and minimize FRD over valid reactions from the same session. We then average these quantities across inputs. The references attaining the two extrema can differ. These candidate-level quantities use a different reduction from the set metrics in Table I.
+\begin{fixedtable}
+\caption{Explicit-query diagnostics. Below-anchor denotes the fraction of inputs with best-reference CCC below the anchor's. Support is defined in the text.}
+\label{tab:q}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+Query & Best CCC & Min. FRD & Below-anchor & Support\\\midrule
+$q_1$ &0.0981&12.23&78.9\%&95.1\%\\
+$q_2$ &0.1143&14.28&65.5\%&96.4\%\\
+$q_3$ &0.0956&13.39&82.0\%&94.0\%\\
+$q_4$ &0.1030&16.11&79.5\%&51.5\%\\
+$q_5$ &0.1150&13.39&67.6\%&0.0\%\\
+$q_6$ &0.1001&14.36&79.5\%&96.4\%\\
+$q_7$ &0.0915&13.08&87.0\%&58.8\%\\
+$q_8$ &0.0973&13.32&78.7\%&68.6\%\\\bottomrule
+\end{tabular*}
+\end{fixedtable}
+\heading{Interpreting reference support}
+A reference supports a query if its time-averaged expression vector has the query's channel as the largest component. Support is the fraction of inputs with at least one such reference. This statistic describes the finite reference pool. In particular, zero support for $q_5$ under this definition does not exclude brief instances of the expression.
+
+\heading{Mixture query}
+Mean best-reference CCC is 0.1302 for the anchor and 0.1435 for the mixture. On 225 of 1,142 inputs (19.70\%), $q_9$ has lower minimum FRD than every explicit query. On 139 inputs (12.17\%), it also exceeds the largest best-reference CCC among those eight. Both comparisons are strict, with no ties at the boundary. They exclude $q_0$. These counts indicate complementarity for a subset of inputs.
+
+\heading{Amplitude and temporal shape}
+For each input, we fit a separate slope and intercept for each continuous VA and expression channel for every ordered pair of explicit candidates. Summing squared residuals over pairs and channels and dividing by the corresponding centered target energy leaves 61.73\% unexplained on average. This rules out a simple affine description of the final trajectories. Nonlinear output constraints may contribute to the discrepancy.
+
+\heading{Limits of the query set}
+The mixture and the eight explicit queries give a fixed number of alternatives. A lower minimum distance for the mixture need not imply that it retrieves a new reference. The comparisons above do not establish coverage of every plausible response.
+\newpage
+\heading{Residual scaling}
+With weights fixed and the group multipliers absorbed into the residuals, the learned slots take the form
+\begin{equation}
+ \hat Y_{i,q}(s)=\Gamma(Y^{\rm raw}_{i,0}+s\Delta_{iq}),
+ \qquad q=1,\ldots,9 .
+\end{equation}
+At $s=0$, all ten slots coincide. At $s=0.95$, the archived full-sequence evaluation gives FRC 1.0885, FRD 134.78, FRDiv 0.1521 and FRVar 0.0600. FRDiv measures differences between candidates. FRVar measures temporal variation within a candidate.
+
+\heading{EmoAva adaptation}
+We keep all 12,000/1,500/1,500 official training, development and test records. Exact text equality defines groups within each split. Only 478 of the 10,930 training texts have multiple references. Singletons use mean squared error. We fit word and character TF--IDF features and a 128-dimensional truncated singular value decomposition on training text. Eight training-set prototypes initialize the explicit queries. Each text yields ten trajectories with 50 FLAME expression and three jaw coordinates.
+
+\heading{From phases to frames}
+The frozen generator supplies 16 relative phases after residual correction and spectral calibration. A duration regressor predicts one length per text. A temporal convolutional decoder refines linear interpolation using training trajectories and development-set checkpoint selection. The maximum sequence length of 256 permits 254 predicted frames. The mean predicted length is 51.67 frames. A training-fitted static correction shifts the first 50 channels of the nine alternatives by a candidate-specific constant over time. The anchor and jaw coordinates stay fixed. On the development split, we select the global correction with strength 2.0 from three mappings at four strengths each. At length cap 256, this increases DoT from 8.26 to 9.18 and Diversity from 7.18 to 8.06. A constant shift preserves adjacent differences and temporal variance, leaving FgD (2.21) and Variation (0.27) unchanged.
+
+\heading{Table XI protocol}
+We score variable-length outputs directly. Following Xu et al.\ (EmoAva, 2025, Eq.~14), we average consecutive-frame Euclidean distances within each sequence, then across records, assigning zero to the single one-frame GT sequence. This yields 2.26 versus the published 1.26. Pair distances use the common prefix. CTEG uses the released checkpoint and excludes the initial mean frame.
+
+For each test record we draw one candidate for DoT, FgD and Variation, and a distinct partner for MModality. Diversity uses 750 unconditional pairs. We fix the draws (seed 20261211), average corresponding observations over Mam-Reactor seeds 11, 22 and 33, then resample records or pairs 1,000 times (seed 81236). The standard errors exclude training variability. DoT is a single all-pairs statistic.
+\end{document}

@@ -1,0 +1,4 @@
+setting,comparator,mean_difference,ci_low,ci_high
+B,Nearest target,-3.67,-4.80,-2.62
+B,Chamfer,-3.90,-5.25,-2.70
+B,Hungarian,-0.60,-0.82,-0.42

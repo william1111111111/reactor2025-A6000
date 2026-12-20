@@ -2,7 +2,7 @@
 
 [协议与数据文件](README.md) · [CSV](paper_values.csv) · [LaTeX](paper_rows.tex) · [图 4](figure4.pdf)
 
-仅列本轮客观评估。表 XIV 的视频盲评不在本次发布范围内。
+本页包含客观评估和[表 XIV 的三模型盲评与换位分析](blind_comparison.md)。本轮尚无独立人工评分。
 
 ## I　MARS 主结果
 
@@ -175,6 +175,18 @@ NoXI 与 RECOLA 使用 3,186 条 TRAIN 和 1,124 条 VAL，录制不重叠。复
 | seq8 | TRAIN | 3320 | 8 | 1656 | 10.0 |
 | channel3 | TRAIN | 3320 | 3 | 621 | 10.0 |
 | va3 | B_fit | 2146 | 3 | 402 | 0.0 |
+
+## XIV　新视频盲评
+
+M 为 Mam-Reactor，R 为 REGNN。20 个会话各一条六秒片段，每条片段每种方法各用一个预选候选。按 4 Hz 取 24 个无声时刻，展示说话者和配对 GT，互换候选顺序各评一次。评分范围为 1–5。先在片段内平均两次评分，再计算 20 个片段的平均分差 M−R。对片段配对重采样 10,000 次。偏好计数含全部 40 次，Stable 为换位前后解盲偏好一致的片段数。
+
+| Evaluator | M | R | Delta | 95% CI | M/R/Tie/Unsure | Stable |
+|:---|---:|---:|---:|---:|---:|---:|
+| Qwen3-VL-Plus | 3.450 | 2.750 | +0.700 | [0.225, 1.175] | 28/12/0/0 | 10/20 |
+| Doubao Seed 2.0 Pro | 2.900 | 2.025 | +0.875 | [0.350, 1.375] | 26/6/8/0 | 14/20 |
+| Kimi K2.5 | 3.325 | 2.425 | +0.900 | [0.500, 1.275] | 29/7/4/0 | 12/20 |
+
+[盲评协议与位置敏感性](blind_comparison.md) · [评分汇总 CSV](blind_comparison.csv) · [完整 LaTeX 表格](blind_comparison.tex)
 
 ## XV　参考边缘赋权
 

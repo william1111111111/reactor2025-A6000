@@ -1,6 +1,6 @@
 # Mam-Reactor 独立归档与运行目录
 
-[分层采样实验与四个数据集的结果](experiments/stratified_sampling/) · [客观评估表](experiments/stratified_sampling/TABLES.md)
+[分层采样实验与四个数据集的结果](experiments/stratified_sampling/) · [实验总表](experiments/stratified_sampling/TABLES.md) · [表 XIV 三模型盲评](experiments/stratified_sampling/blind_comparison.md)
 
 本页下方记录早期本地归档的启动方式。新版实验从配对锚点重新训练查询，采样方法与评估协议见上方链接。仓库包含源码、配置和汇总结果，运行时需自行准备数据、权重并调整路径。
 

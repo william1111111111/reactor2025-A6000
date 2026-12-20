@@ -1,8 +1,16 @@
 # Mam-Reactor with stratified reference sampling
 
-[All objective tables (中文)](TABLES.md) · [Table values](paper_values.csv) · [LaTeX rows](paper_rows.tex) · [Paired FRD differences](figure4.pdf) · [Plot script](plot_intervals.py)
+[All tables (中文)](TABLES.md) · [Table values](paper_values.csv) · [LaTeX rows](paper_rows.tex) · [Paired FRD differences](figure4.pdf) · [Plot script](plot_intervals.py)
 
-This directory reports the stratified sampling experiments separately from the [earlier supplement](../../docs/tmm_supplement/). Table numbers follow manuscript revision 9. We exclude Table XIV because the new predictions have no independent ratings.
+This directory reports the stratified sampling experiments separately from the [earlier supplement](../../docs/tmm_supplement/). Table numbers follow manuscript revision 9. Table XIV reports vision–language model judgments for the new predictions. Human ratings from the earlier study are excluded.
+
+## Blinded comparisons on MARS (Table XIV)
+
+[Results and order effects](blind_comparison.md) · [Aggregate scores](blind_comparison.csv) · [LaTeX table](blind_comparison.tex)
+
+Each judge rated one preselected reaction per method on each of 20 six-second clips. The judges saw 24 synchronized frames per video, including the speaker and paired listener, without audio or method names. We reversed candidate order for a second judgment on each clip. Ratings use a five-point scale for overall appropriateness and naturalness.
+
+All three judges gave Mam-Reactor higher mean scores than REGNN in both positions. The mean differences were larger when Mam-Reactor appeared second. Preferences stayed the same after swapping candidates on 10 of 20 clips for Qwen3-VL-Plus, 14 for Doubao Seed 2.0 Pro, and 12 for Kimi K2.5. These comparisons concern individual reactions. They do not measure the diversity of the full set.
 
 ## How many different references do ten candidates retrieve?
 

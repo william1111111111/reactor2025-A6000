@@ -1,0 +1,310 @@
+table,row,metric,value
+I,Mam-Reactor,FRC ↑,1.0735
+I,Mam-Reactor,FRD ↓,139.8983
+I,Mam-Reactor,FRDiv ↑,0.1550
+I,Mam-Reactor,FRVar ↑,0.0607
+I,Mam-Reactor,FRSyn ↓,49.00
+II,Mam-Reactor,Peak corr.,0.0840
+II,Mam-Reactor,Abs. lag (frames),24.47
+III,P0 Anchor,FRC ↑,1.3017
+III,P0 Anchor,FRD ↓,121.22
+III,P0 Anchor,FRDiv ↑,0.0000
+III,P0 Anchor,FRVar ↑,0.0563
+III,P1 Query generation,FRC ↑,1.2986
+III,P1 Query generation,FRD ↓,145.75
+III,P1 Query generation,FRDiv ↑,0.0627
+III,P1 Query generation,FRVar ↑,0.0764
+III,P2 Diversity,FRC ↑,1.1316
+III,P2 Diversity,FRD ↓,168.39
+III,P2 Diversity,FRDiv ↑,0.1551
+III,P2 Diversity,FRVar ↑,0.0685
+III,P3 Alignment,FRC ↑,1.0738
+III,P3 Alignment,FRD ↓,140.56
+III,P3 Alignment,FRDiv ↑,0.1551
+III,P3 Alignment,FRVar ↑,0.0607
+III,P4 Mam-Reactor,FRC ↑,1.0735
+III,P4 Mam-Reactor,FRD ↓,139.90
+III,P4 Mam-Reactor,FRDiv ↑,0.1550
+III,P4 Mam-Reactor,FRVar ↑,0.0607
+III,Diversity only,FRC ↑,1.1386
+III,Diversity only,FRD ↓,196.80
+III,Diversity only,FRDiv ↑,0.1548
+III,Diversity only,FRVar ↑,0.0777
+III,Set alignment only,FRC ↑,1.1870
+III,Set alignment only,FRD ↓,129.95
+III,Set alignment only,FRDiv ↑,0.1233
+III,Set alignment only,FRVar ↑,0.0731
+III-S,P2,GT to set,17.6400
+III-S,P2,Hungarian,20.9441
+III-S,P3,GT to set,15.6973
+III-S,P3,Hungarian,17.5789
+III-S,P4,GT to set,15.6925
+III-S,P4,Hungarian,17.5326
+III-F,P2,GT to set,17.8310
+III-F,P2,Hungarian,17.7467
+III-F,P3,GT to set,15.8045
+III-F,P3,Hungarian,14.6483
+III-F,P4,GT to set,15.7975
+III-F,P4,Hungarian,14.5899
+IV,Random joint anchor,FRC ↑,0.8005
+IV,Random joint anchor,FRD ↓,129.96
+IV,Random joint anchor,FRDiv ↑,0.1533
+IV,Random joint anchor,FRVar ↑,0.0500
+IV,Pretrained P0 anchor,FRC ↑,1.0812
+IV,Pretrained P0 anchor,FRD ↓,139.57
+IV,Pretrained P0 anchor,FRDiv ↑,0.1545
+IV,Pretrained P0 anchor,FRVar ↑,0.0608
+V,Mam-Reactor,Train min,27.26
+V,Mam-Reactor,Train GiB,2.24
+V,Mam-Reactor,Gen. s,21.09
+V,Mam-Reactor,ms/input,18.46
+V,Mam-Reactor,Gen. GiB,0.52
+VI,Anchor only,FRC ↑,1.3017
+VI,Anchor only,FRD ↓,121.22
+VI,Anchor only,FRDiv ↑,0.0000
+VI,Anchor only,FRVar ↑,0.0563
+VI,Dynamic only,FRC ↑,1.1524
+VI,Dynamic only,FRD ↓,130.00
+VI,Dynamic only,FRDiv ↑,0.1058
+VI,Dynamic only,FRVar ↑,0.0601
+VI,Static only,FRC ↑,1.2317
+VI,Static only,FRD ↓,132.84
+VI,Static only,FRDiv ↑,0.0698
+VI,Static only,FRVar ↑,0.0628
+VI,Full Mam-Reactor,FRC ↑,1.0735
+VI,Full Mam-Reactor,FRD ↓,139.90
+VI,Full Mam-Reactor,FRDiv ↑,0.1550
+VI,Full Mam-Reactor,FRVar ↑,0.0607
+VII,A Balanced OT,FRD ↓,139.82 ± 0.07
+VII,A Balanced OT,GT to set ↓,15.796 ± 0.006
+VII,A Nearest target,FRD ↓,143.87 ± 0.07
+VII,A Nearest target,GT to set ↓,16.050 ± 0.009
+VII,A Bidirectional Chamfer,FRD ↓,144.24 ± 0.04
+VII,A Bidirectional Chamfer,GT to set ↓,15.957 ± 0.007
+VII,A Hungarian,FRD ↓,140.94 ± 0.06
+VII,A Hungarian,GT to set ↓,15.820 ± 0.003
+VII,B Balanced OT,FRD ↓,160.83 ± 3.78
+VII,B Balanced OT,GT to set ↓,17.278 ± 0.314
+VII,B Nearest target,FRD ↓,162.63 ± 4.61
+VII,B Nearest target,GT to set ↓,17.594 ± 0.329
+VII,B Bidirectional Chamfer,FRD ↓,162.96 ± 5.02
+VII,B Bidirectional Chamfer,GT to set ↓,17.378 ± 0.300
+VII,B Hungarian,FRD ↓,161.19 ± 3.88
+VII,B Hungarian,GT to set ↓,17.253 ± 0.303
+VII-B,Nearest target,Delta FRD,-1.793
+VII-B,Nearest target,95% CI,"[-2.277, -1.272]"
+VII-B,Bidirectional Chamfer,Delta FRD,-2.125
+VII-B,Bidirectional Chamfer,95% CI,"[-2.760, -1.502]"
+VII-B,Hungarian,Delta FRD,-0.355
+VII-B,Hungarian,95% CI,"[-0.470, -0.249]"
+VIII,0,FRC ↑,1.3017
+VIII,0,FRD ↓,121.22
+VIII,0,FRDiv ↑,0.0000
+VIII,0,FRVar ↑,0.0563
+VIII,0.3,FRC ↑,1.2786
+VIII,0.3,FRD ↓,123.82
+VIII,0.3,FRDiv ↑,0.0550
+VIII,0.3,FRVar ↑,0.0590
+VIII,0.475,FRC ↑,1.2313
+VIII,0.475,FRD ↓,127.25
+VIII,0.475,FRDiv ↑,0.0842
+VIII,0.475,FRVar ↑,0.0604
+VIII,0.6,FRC ↑,1.1924
+VIII,0.6,FRD ↓,130.11
+VIII,0.6,FRDiv ↑,0.1043
+VIII,0.6,FRVar ↑,0.0610
+VIII,0.95,FRC ↑,1.0735
+VIII,0.95,FRD ↓,139.90
+VIII,0.95,FRDiv ↑,0.1550
+VIII,0.95,FRVar ↑,0.0607
+IX,5,FRC ↑,1.0771
+IX,5,FRD ↓,139.29
+IX,5,FRDiv ↑,0.1545
+IX,5,FRVar ↑,0.06037
+IX,10,FRC ↑,1.0735
+IX,10,FRD ↓,139.90
+IX,10,FRDiv ↑,0.1550
+IX,10,FRVar ↑,0.06068
+IX,15,FRC ↑,1.0709
+IX,15,FRD ↓,139.95
+IX,15,FRDiv ↑,0.1552
+IX,15,FRVar ↑,0.06074
+X,Direct,FRC ↑,0.4917 ± 0.0022
+X,Direct,FRD ↓,95.10 ± 0.12
+X,Direct,FRDiv ↑,0.1496 ± 0.0007
+X,Direct,FRVar ↑,0.0678 ± 0.0011
+X,Expanded,FRC ↑,0.4758 ± 0.0021
+X,Expanded,FRD ↓,102.24 ± 0.17
+X,Expanded,FRDiv ↑,0.1831 ± 0.0006
+X,Expanded,FRVar ↑,0.0703 ± 0.0013
+XI,GT,DoT,9.24
+XI,GT,FgD,2.26
+XI,GT,Diversity,--
+XI,GT,MModality,--
+XI,GT,Variation,0.28
+XI,CTEG 64,DoT,9.06
+XI,CTEG 64,FgD,1.21 ± 0.0022
+XI,CTEG 64,Diversity,7.94 ± 0.0547
+XI,CTEG 64,MModality,8.71 ± 0.0462
+XI,CTEG 64,Variation,0.30 ± 0.0022
+XI,CTEG 256,DoT,10.00
+XI,CTEG 256,FgD,1.22 ± 0.0019
+XI,CTEG 256,Diversity,8.35 ± 0.0486
+XI,CTEG 256,MModality,9.43 ± 0.0433
+XI,CTEG 256,Variation,0.73 ± 0.0056
+XI,Mam-Reactor 256,DoT,9.21
+XI,Mam-Reactor 256,FgD,2.28 ± 0.0251
+XI,Mam-Reactor 256,Diversity,8.07 ± 0.1099
+XI,Mam-Reactor 256,MModality,9.76 ± 0.0501
+XI,Mam-Reactor 256,Variation,0.27 ± 0.0071
+XII,Win(g>N),ReactMotion,0.9927
+XII,Win(g>N),Preference,0.9443
+XII,Win(g>N),Quantized,0.9600
+XII,Win(g>S),ReactMotion,0.6985
+XII,Win(g>S),Preference,0.7034
+XII,Win(g>S),Quantized,0.7125
+XII,Win(g>G),ReactMotion,0.4280
+XII,Win(g>G),Preference,0.4346
+XII,Win(g>G),Quantized,0.4225
+XII,Gen@3,ReactMotion,0.8475
+XII,Gen@3,Preference,0.8366
+XII,Gen@3,Quantized,0.8317
+XII,FID,ReactMotion,5.0157
+XII,FID,Preference,6.4013
+XII,FID,Quantized,5.9874
+XII,Diversity,ReactMotion,4.7339
+XII,Diversity,Preference,6.8231
+XII,Diversity,Quantized,6.8378
+XII,Within-input distance,ReactMotion,3.7688
+XII,Within-input distance,Preference,3.1324
+XII,Within-input distance,Quantized,3.2648
+XIII,query30,Split,TRAIN
+XIII,query30,Inputs,3320
+XIII,query30,Epochs,30
+XIII,query30,Updates,6210
+XIII,query30,CCC weight,0.5
+XIII,seq8,Split,TRAIN
+XIII,seq8,Inputs,3320
+XIII,seq8,Epochs,8
+XIII,seq8,Updates,1656
+XIII,seq8,CCC weight,10.0
+XIII,channel3,Split,TRAIN
+XIII,channel3,Inputs,3320
+XIII,channel3,Epochs,3
+XIII,channel3,Updates,621
+XIII,channel3,CCC weight,10.0
+XIII,va3,Split,B_fit
+XIII,va3,Inputs,2146
+XIII,va3,Epochs,3
+XIII,va3,Updates,402
+XIII,va3,CCC weight,0.0
+XV,Uniform,FRC,1.0741 ± 0.0005
+XV,Uniform,FRD,139.82 ± 0.07
+XV,Uniform,FRDiv,0.15495 ± 0.00011
+XV,Uniform,GT to set,15.796 ± 0.006
+XV,Context-dependent,FRC,1.0819 ± 0.0007
+XV,Context-dependent,FRD,140.03 ± 0.02
+XV,Context-dependent,FRDiv,0.15499 ± 0.00014
+XV,Context-dependent,GT to set,15.830 ± 0.002
+XVI,MARS 1,FRC ↑,1.0735
+XVI,MARS 1,FRD ↓,139.90
+XVI,MARS 1,FRDiv ↑,0.15500
+XVI,MARS 1,FRVar ↑,0.06068
+XVI,MARS 2,FRC ↑,1.0744
+XVI,MARS 2,FRD ↓,139.75
+XVI,MARS 2,FRDiv ↑,0.15483
+XVI,MARS 2,FRVar ↑,0.06074
+XVI,MARS 3,FRC ↑,1.0744
+XVI,MARS 3,FRD ↓,139.80
+XVI,MARS 3,FRDiv ↑,0.15503
+XVI,MARS 3,FRVar ↑,0.06069
+XVI,REACT 2024 1,FRC ↑,0.4780
+XVI,REACT 2024 1,FRD ↓,102.16
+XVI,REACT 2024 1,FRDiv ↑,0.1834
+XVI,REACT 2024 1,FRVar ↑,0.0719
+XVI,REACT 2024 2,FRC ↑,0.4738
+XVI,REACT 2024 2,FRD ↓,102.43
+XVI,REACT 2024 2,FRDiv ↑,0.1835
+XVI,REACT 2024 2,FRVar ↑,0.0695
+XVI,REACT 2024 3,FRC ↑,0.4757
+XVI,REACT 2024 3,FRD ↓,102.13
+XVI,REACT 2024 3,FRDiv ↑,0.1824
+XVI,REACT 2024 3,FRVar ↑,0.0696
+XVII,q1,Best CCC,0.0909
+XVII,q1,Min. FRD,13.44
+XVII,q1,Below anchor,85.0%
+XVII,q1,Support,95.1%
+XVII,q2,Best CCC,0.1005
+XVII,q2,Min. FRD,13.00
+XVII,q2,Below anchor,79.5%
+XVII,q2,Support,96.4%
+XVII,q3,Best CCC,0.1073
+XVII,q3,Min. FRD,13.14
+XVII,q3,Below anchor,79.9%
+XVII,q3,Support,94.0%
+XVII,q4,Best CCC,0.1004
+XVII,q4,Min. FRD,12.89
+XVII,q4,Below anchor,81.0%
+XVII,q4,Support,51.5%
+XVII,q5,Best CCC,0.1168
+XVII,q5,Min. FRD,19.56
+XVII,q5,Below anchor,66.5%
+XVII,q5,Support,0.0%
+XVII,q6,Best CCC,0.0904
+XVII,q6,Min. FRD,12.68
+XVII,q6,Below anchor,88.8%
+XVII,q6,Support,96.4%
+XVII,q7,Best CCC,0.1136
+XVII,q7,Min. FRD,15.05
+XVII,q7,Below anchor,72.5%
+XVII,q7,Support,58.8%
+XVII,q8,Best CCC,0.1106
+XVII,q8,Min. FRD,15.41
+XVII,q8,Below anchor,71.9%
+XVII,q8,Support,68.6%
+XVIII,Before,DoT,8.27
+XVIII,Before,Diversity,7.17
+XVIII,Before,FgD,2.28
+XVIII,Before,Variation,0.27
+XVIII,After,DoT,9.21
+XVIII,After,Diversity,8.07
+XVIII,After,FgD,2.28
+XVIII,After,Variation,0.27
+S,TRAIN uniform random,Draws,135792
+S,TRAIN uniform random,Clusters,5.4910
+S,TRAIN uniform random,Style mean,0.8102
+S,TRAIN uniform random,Style max,1.6775
+S,TRAIN uniform random,Temporal mean,0.9043
+S,TRAIN uniform random,Temporal max,1.9282
+S,TRAIN stratified,Draws,135792
+S,TRAIN stratified,Clusters,9.0000
+S,TRAIN stratified,Style mean,0.7863
+S,TRAIN stratified,Style max,1.4933
+S,TRAIN stratified,Temporal mean,0.8907
+S,TRAIN stratified,Temporal max,1.7834
+S,B_fit uniform random,Draws,6432
+S,B_fit uniform random,Clusters,5.4919
+S,B_fit uniform random,Style mean,0.7990
+S,B_fit uniform random,Style max,1.6689
+S,B_fit uniform random,Temporal mean,0.8931
+S,B_fit uniform random,Temporal max,1.9206
+S,B_fit stratified,Draws,6432
+S,B_fit stratified,Clusters,9.0000
+S,B_fit stratified,Style mean,0.7735
+S,B_fit stratified,Style max,1.4829
+S,B_fit stratified,Temporal mean,0.8774
+S,B_fit stratified,Temporal max,1.7910
+S-VAL,Uniform random,FRC ↑,1.0733
+S-VAL,Uniform random,FRD ↓,141.99
+S-VAL,Uniform random,FRDiv ↑,0.15441
+S-VAL,Uniform random,FRVar ↑,0.05936
+S-VAL,Uniform random,GT to set ↓,16.110
+S-VAL,Uniform random,Distinct GT ↑,6.066
+S-VAL,Uniform random,Peak corr.,0.0927
+S-VAL,Stratified,FRC ↑,1.0735
+S-VAL,Stratified,FRD ↓,139.90
+S-VAL,Stratified,FRDiv ↑,0.15500
+S-VAL,Stratified,FRVar ↑,0.06068
+S-VAL,Stratified,GT to set ↓,15.798
+S-VAL,Stratified,Distinct GT ↑,6.532
+S-VAL,Stratified,Peak corr.,0.0840

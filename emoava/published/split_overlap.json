@@ -1,0 +1,35 @@
+{
+  "split_sizes": {
+    "train": 12000,
+    "dev": 1500,
+    "test": 1500
+  },
+  "row_manifest_sha256": "6b680dfbdd54f0a9210f57a78e10c65754eba2769bd308d50217046f58cd7fa7",
+  "motion_key": "SHA-256 on original released trajectory bytes before 16-phase resampling",
+  "text_key": "exact released string",
+  "count_unit": "test rows",
+  "train_vs_test": {
+    "test_rows_with_matching_text": 208,
+    "test_rows_with_identical_motion": 12,
+    "test_rows_with_identical_pair": 9
+  },
+  "dev_vs_test": {
+    "test_rows_with_matching_text": 92,
+    "test_rows_with_identical_motion": 2,
+    "test_rows_with_identical_pair": 2
+  },
+  "train_or_dev_vs_test": {
+    "test_rows_with_matching_text": 222,
+    "test_rows_with_identical_motion": 14,
+    "test_rows_with_identical_pair": 11
+  },
+  "calibration_subset": {
+    "train_rows": 3072,
+    "numpy_rng_seed": 9153,
+    "against_test": {
+      "test_rows_with_matching_text": 123,
+      "test_rows_with_identical_motion": 1,
+      "test_rows_with_identical_pair": 1
+    }
+  }
+}

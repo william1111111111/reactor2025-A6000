@@ -19,6 +19,13 @@ FRC 1.1014, FRD 134.2255, FRDiv 0.1790, FRVar 0.0571 and TLCC 46.04.
 The released parameter tensors and real-source forward outputs have been
 checked against the original main-result model.
 
+## CoReSet on EmoAva
+
+The [EmoAva experiment](emoava/) adapts CoReSet to generate ten FLAME
+trajectories from text. It includes training and evaluation code,
+[three-seed results](emoava/published/official_test.json) on the official
+split at 16 relative time points, and a split-overlap audit.
+
 ## Historical REACT2025 route
 
 The historical trajectory-only student uses deterministic head/center/tail teacher views for

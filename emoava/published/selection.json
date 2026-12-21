@@ -1,0 +1,269 @@
+{
+  "policy": "Across all three seeds and two fixed dev draws, admit settings within 5% of dev GT on each of DoT, FgD and Variation. If none, admit settings within one percentage point of the smallest worst error. Rank admitted settings by the geometric mean of Diversity and MModality; break ties by the worst relative GT error.",
+  "selected": "base_identity_moments",
+  "eligible": [
+    "base_identity_moments",
+    "base_diagonal_moments",
+    "base_covariance_moments",
+    "residual_identity_moments",
+    "residual_diagonal_spectrum",
+    "residual_diagonal_moments",
+    "residual_covariance_moments",
+    "blend00_mix50",
+    "blend00_mix100",
+    "blend35_mix00",
+    "blend35_mix50",
+    "blend35_mix100",
+    "blend65_mix00",
+    "blend65_mix50",
+    "blend65_mix100",
+    "blend100_mix50",
+    "blend100_mix100"
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "target": {
+    "DoT": 9.141381418952493,
+    "FgD": 3.135199785232544,
+    "Variation": 0.25843068957328796
+  },
+  "weights": {
+    "11": {
+      "centered.pt": "e8b7df65cc51536ece0891b3807bff679d62ee09400044faf9df161692879b66",
+      "base_identity_moments.pt": "6530090d5ea2012654bba6e187d7eb3b52c7a2730973485367fa406a93162f3c"
+    },
+    "22": {
+      "centered.pt": "6c1bdf3a02da385b87615365d1a1ff77546b270f59719fb04e7cc975a06dd694",
+      "base_identity_moments.pt": "fd3b09fef0e602a7c9664f16a29c517a1bd49c8be7aa9bca5142d298dddc9733"
+    },
+    "33": {
+      "centered.pt": "edb4ebeff8d34ad2a8d54ca1f88cedb5a641131f5eab0cb459fc3fa8a7ed391b",
+      "base_identity_moments.pt": "693db43c8ac8b234eebaa30e411f4e4fb26f4708ba2ce31cc7240246125b40ed"
+    }
+  },
+  "dev": {
+    "original": {
+      "metrics": {
+        "DoT": 4.340057108626603,
+        "FgD": 0.6506651242574056,
+        "Diversity": 3.1853243907292685,
+        "MModality": 2.980140805244446,
+        "Variation": 0.05228234765430292
+      },
+      "worst_relative_deviation": 0.7976929607678184
+    },
+    "base_identity_moments": {
+      "metrics": {
+        "DoT": 9.077001041794958,
+        "FgD": 3.1174317995707193,
+        "Diversity": 9.369857867558798,
+        "MModality": 8.823262691497803,
+        "Variation": 0.25598298013210297
+      },
+      "worst_relative_deviation": 0.009471434856388683
+    },
+    "base_diagonal_spectrum": {
+      "metrics": {
+        "DoT": 8.505811137767354,
+        "FgD": 2.9047930240631104,
+        "Diversity": 8.626750787099203,
+        "MModality": 8.174328962961832,
+        "Variation": 0.25197607775529224
+      },
+      "worst_relative_deviation": 0.07349029629776649
+    },
+    "base_diagonal_moments": {
+      "metrics": {
+        "DoT": 9.068378146697368,
+        "FgD": 3.1174182891845703,
+        "Diversity": 9.362555027008057,
+        "MModality": 8.810299555460611,
+        "Variation": 0.25593629976113635
+      },
+      "worst_relative_deviation": 0.00965206499379101
+    },
+    "base_covariance_spectrum": {
+      "metrics": {
+        "DoT": 8.53109559187614,
+        "FgD": 2.506102204322815,
+        "Diversity": 8.315078576405844,
+        "MModality": 8.211730480194092,
+        "Variation": 0.2196672484278679
+      },
+      "worst_relative_deviation": 0.2006562975262094
+    },
+    "base_covariance_moments": {
+      "metrics": {
+        "DoT": 9.080132523138207,
+        "FgD": 3.1115493377049765,
+        "Diversity": 8.95537026723226,
+        "MModality": 8.828078111012777,
+        "Variation": 0.2546778917312622
+      },
+      "worst_relative_deviation": 0.014521486779384585
+    },
+    "residual_identity_spectrum": {
+      "metrics": {
+        "DoT": 8.655658546318138,
+        "FgD": 3.1218161582946777,
+        "Diversity": 7.705814043680827,
+        "MModality": 8.479510625203451,
+        "Variation": 0.24316235880057016
+      },
+      "worst_relative_deviation": 0.059080950478166305
+    },
+    "residual_identity_moments": {
+      "metrics": {
+        "DoT": 9.20693360761795,
+        "FgD": 3.1292988459269204,
+        "Diversity": 8.332899649937948,
+        "MModality": 9.126828988393148,
+        "Variation": 0.26063959300518036
+      },
+      "worst_relative_deviation": 0.008547372742531811
+    },
+    "residual_diagonal_spectrum": {
+      "metrics": {
+        "DoT": 8.926472389949259,
+        "FgD": 3.283740679423014,
+        "Diversity": 7.947881539662679,
+        "MModality": 8.795006116231283,
+        "Variation": 0.26108824213345844
+      },
+      "worst_relative_deviation": 0.04737844614883224
+    },
+    "residual_diagonal_moments": {
+      "metrics": {
+        "DoT": 9.205140770480421,
+        "FgD": 3.1289827823638916,
+        "Diversity": 8.293018261591593,
+        "MModality": 9.120697180430094,
+        "Variation": 0.26011958718299866
+      },
+      "worst_relative_deviation": 0.006974804857801775
+    },
+    "residual_covariance_spectrum": {
+      "metrics": {
+        "DoT": 8.720255058986934,
+        "FgD": 2.862141569455465,
+        "Diversity": 7.670292774836223,
+        "MModality": 8.45240338643392,
+        "Variation": 0.21700182308753332
+      },
+      "worst_relative_deviation": 0.16030939109499953
+    },
+    "residual_covariance_moments": {
+      "metrics": {
+        "DoT": 9.179517090694207,
+        "FgD": 3.1220637559890747,
+        "Diversity": 8.117125670115152,
+        "MModality": 8.982314586639404,
+        "Variation": 0.25889676809310913
+      },
+      "worst_relative_deviation": 0.004189853962526691
+    },
+    "blend00_mix50": {
+      "metrics": {
+        "DoT": 9.071930945934929,
+        "FgD": 3.116837660471598,
+        "Diversity": 9.344106515248617,
+        "MModality": 8.844093163808187,
+        "Variation": 0.25580917795499164
+      },
+      "worst_relative_deviation": 0.01014396402619544
+    },
+    "blend00_mix100": {
+      "metrics": {
+        "DoT": 9.062916749200973,
+        "FgD": 3.1154161294301352,
+        "Diversity": 9.316031455993652,
+        "MModality": 8.841240088144938,
+        "Variation": 0.255658080180486
+      },
+      "worst_relative_deviation": 0.010728638295165238
+    },
+    "blend35_mix00": {
+      "metrics": {
+        "DoT": 9.153951917379112,
+        "FgD": 3.1303046147028604,
+        "Diversity": 8.755849838256836,
+        "MModality": 9.075271447499594,
+        "Variation": 0.2604270776112874
+      },
+      "worst_relative_deviation": 0.007725042413870398
+    },
+    "blend35_mix50": {
+      "metrics": {
+        "DoT": 9.155076164715622,
+        "FgD": 3.1280085245768228,
+        "Diversity": 8.648626645406088,
+        "MModality": 9.08731746673584,
+        "Variation": 0.2599860181411107
+      },
+      "worst_relative_deviation": 0.006018358618285147
+    },
+    "blend35_mix100": {
+      "metrics": {
+        "DoT": 9.157731706663611,
+        "FgD": 3.1265799601872764,
+        "Diversity": 8.530551274617514,
+        "MModality": 9.094820340474447,
+        "Variation": 0.2595570683479309
+      },
+      "worst_relative_deviation": 0.004358533332487591
+    },
+    "blend65_mix00": {
+      "metrics": {
+        "DoT": 9.184498613368822,
+        "FgD": 3.130043864250183,
+        "Diversity": 8.51542059580485,
+        "MModality": 9.123116334279379,
+        "Variation": 0.26072577635447186
+      },
+      "worst_relative_deviation": 0.008880860028557258
+    },
+    "blend65_mix50": {
+      "metrics": {
+        "DoT": 9.185975647134956,
+        "FgD": 3.127730886141459,
+        "Diversity": 8.430396636327108,
+        "MModality": 9.13265593846639,
+        "Variation": 0.2602754185597102
+      },
+      "worst_relative_deviation": 0.0071381962779581976
+    },
+    "blend65_mix100": {
+      "metrics": {
+        "DoT": 9.188301967596788,
+        "FgD": 3.125969648361206,
+        "Diversity": 8.339534997940063,
+        "MModality": 9.140237013498941,
+        "Variation": 0.2598414768775304
+      },
+      "worst_relative_deviation": 0.005459054830414534
+    },
+    "blend100_mix50": {
+      "metrics": {
+        "DoT": 9.206190060380917,
+        "FgD": 3.12775194644928,
+        "Diversity": 8.270603815714518,
+        "MModality": 9.132230122884115,
+        "Variation": 0.26018841564655304
+      },
+      "worst_relative_deviation": 0.007089589467742741
+    },
+    "blend100_mix100": {
+      "metrics": {
+        "DoT": 9.204884885036497,
+        "FgD": 3.1257662773132324,
+        "Diversity": 8.20348048210144,
+        "MModality": 9.135092894236246,
+        "Variation": 0.25974778334299725
+      },
+      "worst_relative_deviation": 0.006946812869261132
+    }
+  }
+}

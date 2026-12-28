@@ -1,0 +1,6 @@
+{
+ "train":"TRAIN only. A0 epoch 4 for the calibration pass. Seed 2026 for the original 64 inputs. Seed 2027 to add short recordings per direction/session and a second long example per session where available. Use all opposite-role references. Channel priors from TRAIN only. No data from other splits in fitting.",
+ "calibration":"Separate length bins <=750, 751-1500 and >1500. For medium/long TRAIN require mean FRC >=1.22 and FRDiv >=0.162. For short TRAIN retain 98% of baseline FRC and 92% of baseline FRDiv. If necessary relax medium/long to FRC >=1.20 and FRDiv >=0.16, then retain the prior TRAIN setting. Minimize mean FRD, weighting recordings over 3000 frames twice within the long bin, ties by FRC then indices. Include the previous TRAIN method for comparison. One joint result, no adjustment using VAL/TEST.",
+ "validation":"Freeze the complete length-dependent rule. Select just one A0 seed 1 epoch from 1 through 4 by highest full VAL1142 mean FRC, earliest on tie.",
+ "test":"Single selected model. Full 1250 inputs. Report FRC >=1.05, FRDiv >=0.15 and FRD <145 without any reselection. Official metrics and all-session reference protocol. Uniform AU rounding."
+}

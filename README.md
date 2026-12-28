@@ -7,6 +7,10 @@ Code, data loading, model forward and a pretrained REACT2025 student for
 
 [Inference and all-session evaluation](Test_bag/CoReSet-TEST/) · [Download the code and A0 checkpoint](Test_bag/CoReSet-TEST.zip?raw=true)
 
+[Temporal calibration on TRAIN](Test_bag/CoReSet-Temporal/) · [VAL1142 and TEST1250 results](Test_bag/CoReSet-Temporal/report.md)
+
+This separate experiment selects epoch 3 by validation FRC. The epoch 3 weights are not included.
+
 ## CoReSet code and REACT2025 pretrained weight
 
 The self-contained [CoReSet release](release/) provides training code,

@@ -1,0 +1,12 @@
+{
+  "protocol": "Freeze the complete length-dependent rule. Select just one A0 seed 1 epoch from 1 through 4 by highest full VAL1142 mean FRC, earliest on tie.",
+  "frc": [
+    1.17286650323496,
+    1.1880134351914433,
+    1.1976451981045295,
+    1.1886932407302917
+  ],
+  "epoch": 3,
+  "frozen_sha": "ce72c29768f920a6f703819bca375140aef7a4f916c40f7689e782d54b948d24",
+  "weight_sha": "c89d9856fe9f492a9c5ce501b792429ad282a8cc9d026c1c7d0dc9af4778590b"
+}

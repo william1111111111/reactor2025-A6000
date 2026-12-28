@@ -1,0 +1,7 @@
+cache/
+run/
+*.so
+*.pt
+!epoch6.pt
+__pycache__/
+scores.json

@@ -3,6 +3,10 @@
 Code, data loading, model forward and a pretrained REACT2025 student for
 **Complementary Reference-guided AFR Set Distillation (CoReSet)**.
 
+## REACT 2025 test package
+
+[Inference and all-session evaluation](CoReSet-TEST/) · [Download the code and A0 checkpoint](CoReSet-TEST.zip?raw=true)
+
 ## CoReSet code and REACT2025 pretrained weight
 
 The self-contained [CoReSet release](release/) provides training code,

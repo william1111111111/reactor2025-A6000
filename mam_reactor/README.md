@@ -1,8 +1,10 @@
 # Mam-Reactor 独立归档与运行目录
 
+[REACT 2025 推理与全会话评估](Mam-Reactor-TEST/) · [下载代码和权重 ZIP](Mam-Reactor-TEST.zip?raw=true)
+
 [分层采样实验与四个数据集的结果](experiments/stratified_sampling/) · [实验总表](experiments/stratified_sampling/TABLES.md) · [表 XIV 三模型盲评](experiments/stratified_sampling/blind_comparison.md)
 
-本页下方记录早期本地归档的启动方式。新版实验从配对锚点重新训练查询，采样方法与评估协议见上方链接。仓库包含源码、配置和汇总结果，运行时需自行准备数据、权重并调整路径。
+本页下方记录早期本地归档的启动方式。新版实验从配对锚点重新训练查询，采样方法与评估协议见上方链接。新版推理包已包含模型权重。评估需要官方后处理器及对应权重。
 
 这个目录是 Mam-Reactor 的可运行副本：代码、启动脚本、配置、代表性权重和已完成结果都放在这里。训练数据不复制，运行时通过 `REACT_DATA_DIR` 指向外部 REACT2025 数据目录。
 

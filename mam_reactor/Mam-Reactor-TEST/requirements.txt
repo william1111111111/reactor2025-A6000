@@ -1,0 +1,6 @@
+torch==2.1.0
+safetensors==0.7.0
+numpy==1.26.4
+causal-conv1d==1.2.0.post2
+mamba-ssm==1.2.0.post1
+transformers==4.37.0

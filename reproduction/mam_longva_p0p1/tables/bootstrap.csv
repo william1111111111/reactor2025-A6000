@@ -1,0 +1,4 @@
+split,seed,n,sessions,config,delta,low,high,rng,draws,method
+test,1,1250,23,Full-Baseline,-14.44206235442595,-17.655680655739776,-12.409012854320478,2026,10000,"paired session, input weighted"
+test,1,1250,23,Full-Linear,-11.672508885275928,-15.079535744835399,-9.896601063594117,2026,10000,"paired session, input weighted"
+test,1,1250,23,Full-Diverse,-6.63691600346365,-7.2692913338903615,-5.151770365901568,2026,10000,"paired session, input weighted"

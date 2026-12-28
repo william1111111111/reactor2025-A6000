@@ -1,0 +1,49 @@
+{
+ "seed": 3,
+ "config": "E10",
+ "mode": "epoch6",
+ "generator": "1e782ddb7649add6ed532ac89cff8d9035872736992978322ac46af2d773840a",
+ "hash": "0e5d0882f07f3be8ed104514879b2d4d22643b827eceda8d86642a7643662b8b",
+ "path": "/public/zhaowenjie/react2025_new/reproduction/mam_longva_p0p1/large/E10/epoch6.pt",
+ "validation": [
+  {
+   "split": "val",
+   "config": "E10",
+   "seed": 3,
+   "n": 1142,
+   "epoch": 2,
+   "FRC": 1.1286220683881392,
+   "FRD": 132.36209097486304,
+   "FRDiv": 0.14858721019194548,
+   "FRVar": 0.057171312646431466
+  },
+  {
+   "split": "val",
+   "config": "E10",
+   "seed": 3,
+   "n": 1142,
+   "epoch": 4,
+   "FRC": 1.1289307811280456,
+   "FRD": 132.37526571957318,
+   "FRDiv": 0.14843017300639805,
+   "FRVar": 0.057262429498599256
+  },
+  {
+   "split": "val",
+   "config": "E10",
+   "seed": 3,
+   "n": 1142,
+   "epoch": 6,
+   "FRC": 1.126288428749934,
+   "FRD": 132.03547186866382,
+   "FRDiv": 0.14799574041011662,
+   "FRVar": 0.057108280067487034
+  }
+ ],
+ "rule": "original select_epoch.py: minimize (relative FRC and FRDiv violation, FRD, -FRC, epoch)",
+ "feasible": [
+  2,
+  4,
+  6
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "version": "TEST",
+ "epochs": [
+  2,
+  4,
+  6
+ ],
+ "train_rng": 1,
+ "options": {
+  "E03": [
+   0.3,
+   0,
+   2
+  ],
+  "E04": [
+   0,
+   0.5,
+   2
+  ],
+  "E05": [
+   0.3,
+   0.5,
+   1
+  ],
+  "E06": [
+   0,
+   0,
+   1
+  ],
+  "E09": [
+   0.3,
+   0.5,
+   2
+  ],
+  "E10": [
+   0.3,
+   0.5,
+   2
+  ],
+  "Full": [
+   0.3,
+   0.5,
+   2
+  ]
+ },
+ "seeds": {
+  "E03": 1,
+  "E04": 1,
+  "E05": 1,
+  "E06": 1,
+  "Full": 1,
+  "E09": 2,
+  "E10": 3
+ },
+ "rule": "original select_epoch.py: minimize (relative FRC and FRDiv violation, FRD, -FRC, epoch)",
+ "calibration": "six scalars; same loss preserve, keep, MSE, CCC",
+ "history": [
+  "Full",
+  "E06",
+  "Linear",
+  "Baseline"
+ ],
+ "id_hash": {
+  "train": "541f051c24d24b372ab73661b94366adc53111d31d67cb2f391940ad8b5c3e6c",
+  "val": "827c90b6986547492932c6067e25f1e344023bab9e056d246180cee9fc83da9c",
+  "test": "51c81aba1b60b167b87d7b824d43ae1e5cb748fd117b2493f9369e8f4cda452d"
+ },
+ "cases": "TEST T>1500 nearest q25,q50,q75 different sessions by ID; q1 fixed",
+ "metrics": "Full length, same-session opposite role, independent max CCC and min FRD per query; sum ten then mean inputs"
+}

@@ -1,0 +1,29 @@
+{
+ "E06": {
+  "diverse_q9_FRC": 0.0,
+  "diverse_q9_FRD": 0.0,
+  "diverse_q9_FRDiv": 0.0,
+  "diverse_q9_FRVar": 0.0,
+  "diverse_q9_FRSyn": 0.0
+ },
+ "training_ids": "d2d256ca4f1de87a3674da456d2e44c5270787c57ebf42e3fd17c2b96fcb06d7",
+ "weights": "249aa49182e52b28da9a3d67278248e8b3459df501bdd53fa5f2191df97ea15f",
+ "code": {
+  "train.py": [
+   "fde55f4bdc357440b7579126dee4a5faa67e3551cd1300e93682b610d0168e44",
+   "00a68f8e9470444cc1483e79ea0fdcbd982db5b9ab515cdd4afa97d58a1056ae"
+  ],
+  "adjust.py": [
+   "802bf6520ffe7ac475de47e59db9e302f6a9739e1eb564fc908554a4bbd537c9",
+   "802bf6520ffe7ac475de47e59db9e302f6a9739e1eb564fc908554a4bbd537c9"
+  ],
+  "features.py": [
+   "1e805461da4eff65418da2d6d568b5dca4af8a0f3f6e620b127270332762fa53",
+   "1e805461da4eff65418da2d6d568b5dca4af8a0f3f6e620b127270332762fa53"
+  ],
+  "choose.py": [
+   "42a5dce5785eadabfdf0e7dd3a6e65c561bbade87bca6c4280c179b3160db1a7",
+   "42a5dce5785eadabfdf0e7dd3a6e65c561bbade87bca6c4280c179b3160db1a7"
+  ]
+ }
+}

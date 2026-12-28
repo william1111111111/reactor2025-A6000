@@ -1,0 +1,39 @@
+{
+ "mode": "epoch6",
+ "criterion": "Seed 1. One training trajectory. Original frozen model, unchanged 750/375 triangular fusion, untouched q0. Only q1-q9 of inputs over 750 frames are calibrated. TRAIN paired supervision, Adam 0.003, 6 epochs. Same data and optimization as mam_q9_train. Add standardized squared deviations from the uncalibrated nine-query pairwise distance and 1.08x baseline temporal variance. Scales 0.15 and 0.06, weights 1 and 0.25. Evaluate checkpoints 2, 4 and 6.\nVAL checkpoint selection: FRC >= 1.05 and FRDiv in [0.145,0.155], then minimum FRD (target <=140), ties prefer higher FRC then earlier checkpoint. If infeasible minimize summed relative violation of FRC and FRDiv first, then FRD. FRVar is descriptive. Evaluate one checkpoint on all TEST inputs. No feedback to training.\n",
+ "validation": [
+  {
+   "config": "linear",
+   "FRC": 1.1140020104868424,
+   "FRD": 138.54098349764732,
+   "FRDiv": 0.15179038524705976,
+   "FRVar": 0.056596239482749076
+  },
+  {
+   "config": "epoch2",
+   "FRC": 1.1298406694064087,
+   "FRD": 136.8412265715371,
+   "FRDiv": 0.14949092420304094,
+   "FRVar": 0.05722423253912028
+  },
+  {
+   "config": "epoch4",
+   "FRC": 1.1306028533365355,
+   "FRD": 136.47539077296594,
+   "FRDiv": 0.14924274097260368,
+   "FRVar": 0.057330636898848354
+  },
+  {
+   "config": "epoch6",
+   "FRC": 1.127641672313099,
+   "FRD": 136.3384827868211,
+   "FRDiv": 0.14909070406611455,
+   "FRVar": 0.05717059382402229
+  }
+ ],
+ "hash": "249aa49182e52b28da9a3d67278248e8b3459df501bdd53fa5f2191df97ea15f",
+ "path": "/public/zhaowenjie/react2025_new/reproduction/mam_q9_diverse/epoch6.pt",
+ "seed": 1,
+ "generator": "92800a51b525141d1a46ce20e49db02a79039dffa1f4b3ebc173eac24875f993",
+ "origin": "historical"
+}

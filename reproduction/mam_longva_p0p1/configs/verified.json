@@ -1,0 +1,24 @@
+{
+ "complete": true,
+ "dtw_pairs": 17006892,
+ "max_per_input_error": {
+  "Baseline": {
+   "FRC": 0.0,
+   "FRD": 8.526512829121202e-14,
+   "FRDiv": 0.0,
+   "FRVar": 0.0,
+   "FRSyn": 0.0
+  },
+  "Full": {
+   "FRC": 0.0,
+   "FRD": 5.684341886080802e-14,
+   "FRDiv": 0.0,
+   "FRVar": 0.0,
+   "FRSyn": 0.0
+  }
+ },
+ "bins": true,
+ "locks": true,
+ "inputs": true,
+ "anchors": true
+}

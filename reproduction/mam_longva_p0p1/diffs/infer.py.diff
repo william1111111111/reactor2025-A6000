@@ -1,0 +1,11 @@
+--- a/diverse/infer.py
++++ b/longva/infer.py
+@@ -1,7 +1,7 @@
+ from common import *
+ which=sys.argv[1]
+ if which=="test":
+- cache=cache.with_name("mamqdiv_test_"+str(os.getuid()))
++ cache=cache.with_name("mamqva_test_"+str(os.getuid()))
+  cache.mkdir(mode=0o700,exist_ok=True)
+ if which=='test':assert (D/'selection.json').exists()
+ split=mam.parent/'data'/which

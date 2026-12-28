@@ -1,6 +1,6 @@
 # Mam-Reactor 独立归档与运行目录
 
-[REACT 2025 推理与全会话评估](Mam-Reactor-TEST/) · [下载代码和权重 ZIP](Mam-Reactor-TEST.zip?raw=true)
+[REACT 2025 推理与全会话评估](../Test_bag/Mam-Reactor-TEST/) · [下载代码和权重 ZIP](../Test_bag/Mam-Reactor-TEST.zip?raw=true)
 
 [分层采样实验与四个数据集的结果](experiments/stratified_sampling/) · [实验总表](experiments/stratified_sampling/TABLES.md) · [表 XIV 三模型盲评](experiments/stratified_sampling/blind_comparison.md)
 

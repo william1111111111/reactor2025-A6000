@@ -563,7 +563,7 @@ def prepare_conditions(audio, facial_attributes, coefficients, mean, std, *, nor
 
 
 @torch.inference_mode()
-def predict_sequence(model, streams, batch_size=1):
+def predict_sequence(model, streams, batch_size=8):
     """Generate [10,T,25] soft outputs with the paper's normalized w^4 fusion.
 
     Streams are CPU tensors with normalized 3DMM coefficients. Window inference

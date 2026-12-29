@@ -1,0 +1,5 @@
+split,method,n,peak,lag
+val,Paired GT,1142,0.0637,29.49
+val,REGNN,1142,0.0328,20.33
+val,PerFRDiff,1142,0.0546,29.9
+val,Mam-Reactor,1142,0.084,24.47

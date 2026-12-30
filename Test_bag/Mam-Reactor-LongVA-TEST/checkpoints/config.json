@@ -1,0 +1,8 @@
+{
+  "anchor": {},
+  "queries": {
+    "compatibility_mode": "legacy_relative_softmax",
+    "gate_floor": 1.0,
+    "static_style_adapter": true
+  }
+}

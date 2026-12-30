@@ -2,6 +2,7 @@
 
 | Model | Code and instructions | Download with checkpoint |
 | --- | --- | --- |
+| **Mam-Reactor LongVA, TEST Full** | [Inference and evaluation](Mam-Reactor-LongVA-TEST/) | [ZIP](Mam-Reactor-LongVA-TEST.zip?raw=true) |
 | Mam-Reactor, seed 1 | [Mam-Reactor-TEST](Mam-Reactor-TEST/) | [ZIP](Mam-Reactor-TEST.zip?raw=true) |
 | CoReSet A0, seed 1 | [CoReSet-TEST](CoReSet-TEST/) | [ZIP](CoReSet-TEST.zip?raw=true) |
 
@@ -12,7 +13,7 @@ python forward.py --split /path/to/test --output result.pt
 python evaluate.py --split /path/to/test --official /path/to/baseline_react2025 --predictions result.pt --output metrics.json
 ```
 
-Both models return ten trajectories per input. The evaluator needs the official REACT 2025 post-processor checkpoint and complete ground-truth features. It matches each prediction against all opposite-role references in the same session, with the paired reference first.
+All packages return ten trajectories per input. The evaluator needs the official REACT 2025 post-processor checkpoint and complete ground-truth features. It matches each prediction against all opposite-role references in the same session, with the paired reference first.
 
 ## Archived validation results
 
